@@ -9,4 +9,6 @@ services:
       - key: PUBLIC_URL
         value: https://noa-caffe-menu.onrender.com
       - key: SUPABASE_URL
-        value: https://pyxcgtsbjyvifpafqdjv.supabase.co
+        value: https://lhnddcekcfvwcbhalehi.supabase.co
+      - key: SUPABASE_SERVICE_KEY
+        value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxobmRkY2VrY2Z2d2NiaGFsZWhpIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NTQwNjg3NywiZXhwIjoyMTAwOTgyODc3fQ.l1V8fwa5g6KSu7xtfPPNKxnV599qKutDUiqKqdi-njI

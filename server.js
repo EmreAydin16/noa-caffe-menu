@@ -8,8 +8,8 @@ const PORT = process.env.PORT || 3000;
 const PUBLIC_URL = process.env.PUBLIC_URL || 'https://noa-caffe-menu.onrender.com';
 const DATA_FILE = path.join(__dirname, 'data', 'menu.json');
 
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pyxcgtsbjyvifpafqdjv.supabase.co';
-const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB5eGNndHNianl2aWZwYWZxZGp2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MDY2NTY4MiwiZXhwIjoyMDk2MjQxNjgyfQ.zOuy1xKsUabkwSMpDtae3OIkeJjIxk3I9nZDYJWWHNA';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://lhnddcekcfvwcbhalehi.supabase.co';
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxobmRkY2VrY2Z2d2NiaGFsZWhpIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NTQwNjg3NywiZXhwIjoyMTAwOTgyODc3fQ.l1V8fwa5g6KSu7xtfPPNKxnV599qKutDUiqKqdi-njI';
 const USE_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_KEY);
 const SUPABASE_BUCKET = 'noa-menu';
 const SUPABASE_FILE = 'menu.json';
@@ -162,8 +162,12 @@ async function saveBackup(data) {
     fs.writeFileSync(path.join(localDir, 'menu-latest.json'), payload, 'utf8');
 
     if (USE_SUPABASE) {
-        await uploadSupabaseFile(`backups/menu-${ts}.json`, payload);
-        await uploadSupabaseFile('backups/menu-latest.json', payload);
+        try {
+            await uploadSupabaseFile(`backups/menu-${ts}.json`, payload);
+            await uploadSupabaseFile('backups/menu-latest.json', payload);
+        } catch (err) {
+            console.warn('Supabase yedek atlandi:', err.message);
+        }
     }
     return ts;
 }
@@ -249,24 +253,26 @@ async function writeMenu(data) {
     try {
         sortMenu(data);
 
+        let stored = false;
         if (USE_SUPABASE) {
-            await writeMenuToSupabase(data);
-        } else {
-            writeMenuToFile(data);
+            try {
+                await writeMenuToSupabase(data);
+                stored = true;
+            } catch (err) {
+                console.error('Supabase yazma hatasi, yerel dosyaya dusuluyor:', err.message);
+            }
+        }
+
+        // Yerel dosya her zaman yazilir (Supabase yoksa veya dustuyse kalicilik icin)
+        writeMenuToFile(data);
+        if (!stored && USE_SUPABASE) {
+            console.warn('Uyari: Degisiklik sadece yerel dosyaya yazildi (Supabase erisilemiyor)');
         }
 
         updateMenuCache(data);
 
         try {
-            if (USE_SUPABASE) {
-                const res = await fetch(
-                    `${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${SUPABASE_FILE}`,
-                    { headers: supabaseHeaders() }
-                );
-                if (res.ok) await saveBackup(await res.json());
-            } else if (fs.existsSync(DATA_FILE)) {
-                await saveBackup(readMenuFromFile());
-            }
+            await saveBackup(data);
         } catch (err) {
             console.warn('Yedek alinamadi:', err.message);
         }
@@ -400,7 +406,27 @@ const server = http.createServer(async (req, res) => {
 
     try {
         if (pathname === '/health' && method === 'GET') {
-            return sendJSON(res, { ok: true, ts: Date.now() }, 200, req, 0);
+            let supabaseOk = false;
+            if (USE_SUPABASE) {
+                try {
+                    const ctrl = new AbortController();
+                    const t = setTimeout(() => ctrl.abort(), 4000);
+                    const r = await fetch(
+                        `${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${SUPABASE_FILE}`,
+                        { headers: supabaseHeaders(), signal: ctrl.signal }
+                    );
+                    clearTimeout(t);
+                    supabaseOk = r.ok || r.status === 404;
+                } catch {
+                    supabaseOk = false;
+                }
+            }
+            return sendJSON(res, {
+                ok: true,
+                ts: Date.now(),
+                storage: USE_SUPABASE ? (supabaseOk ? 'supabase' : 'file-fallback') : 'file',
+                supabaseOk
+            }, 200, req, 0);
         }
 
         if (pathname === '/ping' && method === 'GET') {
@@ -472,7 +498,12 @@ const server = http.createServer(async (req, res) => {
                 }
             }
 
-            await writeMenu(data);
+            try {
+                await writeMenu(data);
+            } catch (writeErr) {
+                console.error('URUN GUNCELLEME HATASI:', writeErr);
+                return sendJSON(res, { error: 'Kayit hatasi: ' + writeErr.message }, 500);
+            }
             return sendJSON(res, item);
         }
 
@@ -485,7 +516,12 @@ const server = http.createServer(async (req, res) => {
             if (!cat) return sendJSON(res, { error: 'Kategori bulunamadi' }, 404);
 
             cat.items = cat.items.filter(i => i.id !== itemId);
-            await writeMenu(data);
+            try {
+                await writeMenu(data);
+            } catch (writeErr) {
+                console.error('URUN SILME HATASI:', writeErr);
+                return sendJSON(res, { error: 'Kayit hatasi: ' + writeErr.message }, 500);
+            }
             return sendJSON(res, { success: true });
         }
 
@@ -502,7 +538,12 @@ const server = http.createServer(async (req, res) => {
                 items: []
             };
             data.categories.push(newCat);
-            await writeMenu(data);
+            try {
+                await writeMenu(data);
+            } catch (writeErr) {
+                console.error('KATEGORI EKLEME HATASI:', writeErr);
+                return sendJSON(res, { error: 'Kayit hatasi: ' + writeErr.message }, 500);
+            }
             return sendJSON(res, newCat);
         }
 
@@ -516,7 +557,12 @@ const server = http.createServer(async (req, res) => {
             if (body.name !== undefined) cat.name = body.name;
             if (body.icon !== undefined) cat.icon = body.icon;
             if (body.banner !== undefined) cat.banner = body.banner;
-            await writeMenu(data);
+            try {
+                await writeMenu(data);
+            } catch (writeErr) {
+                console.error('KATEGORI GUNCELLEME HATASI:', writeErr);
+                return sendJSON(res, { error: 'Kayit hatasi: ' + writeErr.message }, 500);
+            }
             return sendJSON(res, cat);
         }
 
@@ -524,7 +570,12 @@ const server = http.createServer(async (req, res) => {
             const catId = pathname.split('/')[4];
             const data = await readMenu();
             data.categories = data.categories.filter(c => c.id !== catId);
-            await writeMenu(data);
+            try {
+                await writeMenu(data);
+            } catch (writeErr) {
+                console.error('KATEGORI SILME HATASI:', writeErr);
+                return sendJSON(res, { error: 'Kayit hatasi: ' + writeErr.message }, 500);
+            }
             return sendJSON(res, { success: true });
         }
 
@@ -532,7 +583,12 @@ const server = http.createServer(async (req, res) => {
             const body = await parseBody(req);
             const data = await readMenu();
             data.restaurant = { ...data.restaurant, ...body };
-            await writeMenu(data);
+            try {
+                await writeMenu(data);
+            } catch (writeErr) {
+                console.error('AYAR GUNCELLEME HATASI:', writeErr);
+                return sendJSON(res, { error: 'Kayit hatasi: ' + writeErr.message }, 500);
+            }
             return sendJSON(res, data.restaurant);
         }
 
@@ -546,7 +602,12 @@ const server = http.createServer(async (req, res) => {
             const body = await parseBody(req);
             const data = await readMenu();
             applyOrder(data, body);
-            await writeMenu(data);
+            try {
+                await writeMenu(data);
+            } catch (writeErr) {
+                console.error('SIRA GUNCELLEME HATASI:', writeErr);
+                return sendJSON(res, { error: 'Kayit hatasi: ' + writeErr.message }, 500);
+            }
             return sendJSON(res, { success: true, categories: data.categories.map(c => c.id) });
         }
 
