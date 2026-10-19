@@ -131,7 +131,7 @@ html, body {
 .cover div {
     background-size: cover;
     background-repeat: no-repeat;
-    background-position: center 40%;
+    background-position: center center;
     background-color: var(--backbtncolor);
 }
 
@@ -158,13 +158,19 @@ html, body {
     pointer-events: none;
 }
 .welcome-plate {
-    padding: 32px 28px 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 28px 28px;
     border-radius: 28px;
-    background: rgba(22, 13, 9, .58);
+    background: rgba(22, 13, 9, .62);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(255,255,255,.16);
-    min-width: min(86vw, 360px);
+    width: min(86vw, 360px);
+    margin: 0 auto;
+    text-align: center;
 }
 
 .welcome-kicker {
@@ -193,6 +199,7 @@ html, body {
     pointer-events: auto;
     width: 72px;
     height: 72px;
+    margin: 0 auto;
     border: 0;
     padding: 10px;
     display: grid;
@@ -468,6 +475,7 @@ html, body {
     width: 100%;
     height: 148px;
     object-fit: cover;
+    background: #d7cdc3;
 }
 .gruplar li .cat-ph {
     width: 100%;
@@ -532,7 +540,7 @@ html, body {
     height: 72px;
     border-radius: 14px;
     object-fit: cover;
-    background: #eee;
+    background: #d7cdc3;
 }
 .urunler li.no-photo img { display: none; }
 .urunler li .item-body { flex: 1; min-width: 0; }

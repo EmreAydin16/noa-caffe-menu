@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         renderCover();
         renderCategories();
         buildSearchIndex();
+        preloadMenuImages();
         document.getElementById('loader').classList.add('done');
     } catch {
         document.getElementById('loader').innerHTML =
@@ -147,7 +148,7 @@ function renderCategories() {
         if (cat.banner) hasBanner = true;
 
         const img = cat.banner
-            ? `<img src="${cat.banner}" alt="" loading="lazy">`
+            ? `<img src="${cat.banner}" alt="" decoding="async">`
             : `<div class="cat-ph"><span>${cat.icon || '📋'}</span></div>`;
 
         return `<li data-id="${cat.id}">${img}<h2>${cat.name}</h2></li>`;
@@ -207,7 +208,7 @@ function openCategory(id) {
 function buildItemRow(it, idx) {
     const hasPhoto = Boolean(it.image);
     const img = hasPhoto
-        ? `<img src="${it.image}" alt="" loading="lazy" onerror="this.remove();this.closest('li').classList.add('no-photo');this.closest('li').classList.remove('has-photo')">`
+        ? `<img src="${it.image}" alt="" decoding="async" loading="lazy" onerror="this.remove();this.closest('li').classList.add('no-photo');this.closest('li').classList.remove('has-photo')">`
         : '';
     const desc = it.description
         ? `<h5 class="udetay">${it.description}</h5>`
@@ -320,4 +321,19 @@ function filterSearch() {
 
 function norm(s) {
     return (s || '').toLocaleLowerCase('tr-TR').replace(/\s/g, '');
+}
+
+function preloadMenuImages() {
+    const urls = new Set(['/cover.jpg']);
+    (D.categories || []).forEach(cat => {
+        if (cat.banner) urls.add(cat.banner);
+        (cat.items || []).forEach(it => {
+            if (it.image) urls.add(it.image);
+        });
+    });
+    urls.forEach(src => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+    });
 }
