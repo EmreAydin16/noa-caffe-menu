@@ -9,8 +9,11 @@
     <meta name="theme-color" content="#3b2516">
     <meta property="og:title" content="NOA caffé & co">
     <meta property="og:description" content="Kahve & Fast Food - Cumhuriyet Caddesi, Bursa">
-    <meta property="og:image" content="/logo.svg">
-    <link rel="stylesheet" href="/css/menu.css?v=3">
+    <meta property="og:image" content="/cover.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/menu.css?v=4">
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
 </head>
 <body>
@@ -20,7 +23,6 @@
 
     <div id="app">
 
-        <!-- Yan tab menü (menucebimde tabmenu) -->
         <div class="tabmenu hide" id="tabmenu">
             <nav>
                 <span class="nav-mi active" id="tabGoMenu">
@@ -42,15 +44,21 @@
             </nav>
         </div>
 
-        <!-- KAPAK -->
         <div class="page start" id="pageStart">
             <div class="cover" id="cover"></div>
+            <div class="cover-shade"></div>
             <div class="cover_name" id="coverName"></div>
-            <div class="gosipa" id="gosipa"><a></a></div>
-            <div class="gotabmenu pulse-btn" id="gotabmenu"><a></a></div>
+            <div class="cover-hero">
+                <p class="welcome-kicker">NOA caffé &amp; co</p>
+                <h1 class="welcome">Hoşgeldiniz</h1>
+                <button type="button" class="enter-grid" id="gosipa" aria-label="Menüye gir">
+                    <span></span><span></span><span></span><span></span>
+                </button>
+                <p class="welcome-hint">Menü için dokunun</p>
+            </div>
+            <div class="gotabmenu" id="gotabmenu"><a></a></div>
         </div>
 
-        <!-- ANA MENÜ (kategoriler) -->
         <div class="page wthead main hide" id="pageMain">
             <div class="headbar nav" id="headbarMain">
                 <button class="nav__toggle" id="navToggle" aria-label="Menü">
@@ -70,28 +78,30 @@
                 <img src="/logo.svg" alt="NOA" class="head-logo">
                 <div class="splash"></div>
                 <div class="splash2"></div>
-                <button class="btnSrc" id="btnSearch" aria-label="Ara">&#128269;</button>
+                <button class="btnSrc" id="btnSearch" aria-label="Ara">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+                </button>
             </div>
             <div class="searchbar" id="searchbar">
-                <span class="sb-icon">&#128269;</span>
+                <span class="sb-icon">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+                </span>
                 <input type="text" id="txtsearch" placeholder="Ürün ara..">
                 <a id="searchClose">Kapat</a>
             </div>
             <div class="bottom"><div class="backbtn" id="backStart"></div></div>
             <div class="gruplar" id="gruplarBox"><ul id="catGrid"></ul></div>
             <div class="menualtitxt" id="menuAltTxt">Güncel menümüze buradan ulaşabilirsiniz.</div>
-            <div class="urunler noimg hide" id="searchResults"><ul id="allItems"></ul></div>
+            <div class="urunler hide" id="searchResults"><ul id="allItems"></ul></div>
         </div>
 
-        <!-- KATEGORİ ÜRÜNLERİ -->
         <div class="page wthead list hide" id="pageList">
             <div class="headbar"><img src="/logo.svg" alt="NOA" class="head-logo" id="listHeadImg"></div>
             <div class="bottom"><div class="backbtn" id="backMain"></div></div>
             <div class="grpadi"><div class="grupbaslik" id="listGrpTitle"></div></div>
-            <div class="urunler noimg" id="listUrunler"><ul id="itemList"></ul></div>
+            <div class="urunler" id="listUrunler"><ul id="itemList"></ul></div>
         </div>
 
-        <!-- ÜRÜN DETAY -->
         <div class="page wthead urun hide" id="pageUrun">
             <div class="headbar"><img src="/logo.svg" alt="NOA" class="head-logo"></div>
             <div class="bottom"><div class="backbtn" id="backList"></div></div>
@@ -111,6 +121,6 @@
         </div>
     </div>
 
-    <script src="/js/menu.js?v=3"></script>
+    <script src="/js/menu.js?v=4"></script>
 </body>
 </html>

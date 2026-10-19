@@ -125,13 +125,8 @@ function renderCover() {
     document.getElementById('coverName').textContent = name;
     document.getElementById('orientName').textContent = name;
 
-    const coverUrl = r.cover || r.banner || '';
     const cover = document.getElementById('cover');
-    if (coverUrl) {
-        cover.innerHTML = `<div style="background-image:url('${coverUrl}')"></div>`;
-    } else {
-        cover.innerHTML = `<div style="background:linear-gradient(180deg,rgba(59,37,22,.25) 0%,rgba(59,37,22,.88) 100%),url('/logo.svg') center 28%/130px no-repeat,var(--backbtncolor)"></div>`;
-    }
+    cover.innerHTML = `<div style="background-image:url('/cover.jpg')"></div>`;
 
     const note = r.description
         ? `Güncel menümüze buradan ulaşabilirsiniz. ${r.description}`
@@ -158,7 +153,7 @@ function renderCategories() {
         return `<li data-id="${cat.id}">${img}<h2>${cat.name}</h2></li>`;
     }).join('');
 
-    if (!hasBanner) gruplarBox.classList.add('noimg');
+    gruplarBox.classList.remove('noimg');
 
     ul.querySelectorAll('li').forEach(li => {
         li.onclick = () => openCategory(li.dataset.id);
@@ -195,9 +190,7 @@ function openCategory(id) {
     }
 
     const available = currentCat.items.filter(i => i.available !== false);
-    const hasImg = available.some(i => i.image);
-    const urunlerEl = document.getElementById('listUrunler');
-    urunlerEl.classList.toggle('noimg', !hasImg);
+    document.getElementById('listUrunler').classList.remove('noimg');
 
     document.getElementById('itemList').innerHTML = available.map(it => {
         const idx = storeItem(it, currentCat, listStore);
@@ -212,18 +205,21 @@ function openCategory(id) {
 }
 
 function buildItemRow(it, idx) {
-    const img = it.image
-        ? `<img src="${it.image}" alt="" loading="lazy" onerror="this.remove()">`
+    const hasPhoto = Boolean(it.image);
+    const img = hasPhoto
+        ? `<img src="${it.image}" alt="" loading="lazy" onerror="this.remove();this.closest('li').classList.add('no-photo');this.closest('li').classList.remove('has-photo')">`
         : '';
     const desc = it.description
         ? `<h5 class="udetay">${it.description}</h5>`
-        : `<h5 class="udetay">&nbsp;</h5>`;
+        : '';
 
-    return `<li data-idx="${idx}" data-name="${norm(it.name)}">
+    return `<li class="${hasPhoto ? 'has-photo' : 'no-photo'}" data-idx="${idx}" data-name="${norm(it.name)}">
         ${img}
-        <h2><p>${it.name}</p></h2>
-        ${desc}
-        <div class="divlalerjen"><span>${it.price} ₺</span><div></div></div>
+        <div class="item-body">
+            <h2><p>${it.name}</p></h2>
+            ${desc}
+            <div class="divlalerjen"><span>${it.price} ₺</span></div>
+        </div>
         <i class="arr">›</i>
     </li>`;
 }
@@ -284,9 +280,7 @@ function buildSearchIndex() {
         });
     });
 
-    const hasImg = items.some(x => x.it.image);
-    const el = document.getElementById('searchResults');
-    el.classList.toggle('noimg', !hasImg);
+    document.getElementById('searchResults').classList.remove('noimg');
 
     document.getElementById('allItems').innerHTML = items.map(({ idx, it }) =>
         buildItemRow(it, idx)
