@@ -186,12 +186,15 @@ html, body {
 .welcome {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-weight: 500;
-    font-size: clamp(40px, 11vw, 56px);
+    font-size: clamp(26px, 6.4vw, 34px);
     color: #fff;
-    letter-spacing: .18em;
+    letter-spacing: .06em;
     text-transform: uppercase;
-    line-height: 1.1;
-    margin-bottom: 28px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
     text-shadow: 0 4px 28px rgba(0,0,0,.4);
 }
 
@@ -468,13 +471,16 @@ html, body {
     cursor: pointer;
     background: var(--card);
     box-shadow: 0 8px 22px rgba(59,37,22,.08);
-    min-height: 148px;
+    height: 148px;
 }
 .gruplar li img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: 148px;
+    height: 100%;
     object-fit: cover;
+    object-position: center center;
     background: #d7cdc3;
 }
 .gruplar li .cat-ph {
