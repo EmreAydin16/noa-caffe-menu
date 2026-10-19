@@ -157,6 +157,15 @@ html, body {
     text-align: center;
     pointer-events: none;
 }
+.welcome-plate {
+    padding: 28px 26px 30px;
+    border-radius: 28px;
+    background: rgba(22, 13, 9, .46);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,.16);
+    min-width: min(86vw, 340px);
+}
 
 .welcome-kicker {
     color: rgba(255,255,255,.82);
