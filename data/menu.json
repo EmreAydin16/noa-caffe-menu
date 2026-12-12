@@ -64,6 +64,16 @@
           "popular": false,
           "available": true,
           "order": 4
+        },
+        {
+          "id": "atom-cayi-mvfsutr1",
+          "name": "Atom Çayı",
+          "description": "Bağışıklığa destek olan, çeşitli bitki ve baharatlardan elde edilen oldukça etkili bir çaydır.",
+          "price": 200,
+          "image": "https://resmim.net/cdn/2026/10/20/HNtNdo.jpg",
+          "popular": false,
+          "available": true,
+          "order": 5
         }
       ]
     },
@@ -71,7 +81,7 @@
       "id": "klasikler-kahveler",
       "name": "Klasikler (Kahveler)",
       "icon": "☕",
-      "banner": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&h=300&fit=crop",
+      "banner": "https://resmim.net/cdn/2026/10/21/HTy9NZ.jpg",
       "items": [
         {
           "id": "espresso",
@@ -257,7 +267,7 @@
           "name": "Çay",
           "price": 60,
           "description": "Taze demlenmiş Rize çayı",
-          "image": "",
+          "image": "https://resmim.net/cdn/2026/10/21/HTr92h.jpg",
           "available": true,
           "popular": false,
           "order": 0
@@ -267,7 +277,7 @@
           "name": "Fincan Çay",
           "price": 80,
           "description": "",
-          "image": "",
+          "image": "https://resmim.net/cdn/2026/10/21/HTrn6W.jpg",
           "available": true,
           "popular": false,
           "order": 1
@@ -304,7 +314,7 @@
         {
           "id": "yesil-kokteyl-mqf1xbzf",
           "name": "NOA GREEN",
-          "description": "YEŞİL ELMA, ANANAS, LİMON OTU ŞURUBU, LİME CORDİAL",
+          "description": "YEŞİL ELMA, ANANAS, LİMON OTU , LİME CORDİAL",
           "price": 230,
           "image": "https://resmim.net/cdn/2026/07/18/EZhJpZ.jpg",
           "popular": false,
@@ -357,7 +367,7 @@
       "id": "milkshake-frozen-mr3b7zik",
       "name": "Milkshake & Frozen",
       "icon": "",
-      "banner": "https://i.hizliresim.com/i2vpvd3.jpg",
+      "banner": "https://resmim.net/cdn/2026/10/20/HN7hsj.jpg",
       "items": [
         {
           "id": "milkshake",
@@ -406,7 +416,7 @@
       "id": "limonata-cesitleri-mr3b9tax",
       "name": "Limonata Çeşitleri",
       "icon": "",
-      "banner": "https://i.hizliresim.com/pve7bpy.jpg",
+      "banner": "https://resmim.net/cdn/2026/10/20/HN7uHR.jpg",
       "items": [
         {
           "id": "noa-limonata",
@@ -443,7 +453,7 @@
           "name": "NOA Brownisa (Yaban Mersini)",
           "price": 160,
           "description": "",
-          "image": "",
+          "image": "https://resmim.net/cdn/2026/10/21/HTrILT.jpg",
           "available": true,
           "popular": false,
           "order": 3
@@ -544,14 +554,14 @@
       "id": "soft-icecekler",
       "name": "Soğuk İçeçekler",
       "icon": "🥤",
-      "banner": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=400&fit=crop",
+      "banner": "https://resmim.net/cdn/2026/10/21/HTyS6R.jpg",
       "items": [
         {
           "id": "su",
           "name": "Su",
           "price": 30,
           "description": "",
-          "image": "",
+          "image": "https://resmim.net/cdn/2026/10/21/HTrV4i.jpg",
           "available": true,
           "popular": false,
           "order": 0
@@ -561,7 +571,7 @@
           "name": "Soda",
           "price": 50,
           "description": "",
-          "image": "",
+          "image": "https://resmim.net/cdn/2026/10/21/HTrtVx.jpg",
           "available": true,
           "popular": false,
           "order": 1
@@ -571,7 +581,7 @@
           "name": "Meyveli Soda",
           "price": 60,
           "description": "Nar, Karadut, Karpuz Çilek, Elma, Limon",
-          "image": "",
+          "image": "https://resmim.net/cdn/2026/10/21/HTrQkF.jpg",
           "available": true,
           "popular": false,
           "order": 2
@@ -581,7 +591,7 @@
           "name": "Churchill",
           "price": 100,
           "description": "",
-          "image": "",
+          "image": "https://resmim.net/cdn/2026/10/21/HTyS6R.jpg",
           "available": true,
           "popular": false,
           "order": 3
@@ -601,7 +611,7 @@
           "name": "Kola",
           "price": 100,
           "description": "",
-          "image": "",
+          "image": "https://resmim.net/cdn/2026/10/21/HTr6cC.jpg",
           "available": true,
           "popular": false,
           "order": 5
@@ -611,7 +621,7 @@
           "name": "Fanta",
           "price": 100,
           "description": "",
-          "image": "",
+          "image": "https://resmim.net/cdn/2026/10/21/HTrLWL.jpg",
           "available": true,
           "popular": false,
           "order": 6
@@ -620,23 +630,53 @@
           "id": "gazoz",
           "name": "Uludağ Gazoz",
           "price": 100,
-          "description": "",
-          "image": "",
+          "description": "Portakallı Gazoz - Sade Gazoz",
+          "image": "https://resmim.net/cdn/2026/10/21/HTrA01.jpg",
           "available": true,
           "popular": false,
           "order": 7
         },
         {
           "id": "ice-tea",
-          "name": "Ice Tea Çeşitleri",
+          "name": "FuseTea Çeşitleri",
           "price": 100,
-          "description": "",
-          "image": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=400&fit=crop",
+          "description": "Mango-Şeftali-Limon",
+          "image": "https://resmim.net/cdn/2026/10/21/HTralK.jpg",
           "available": true,
-          "order": 8
+          "order": 8,
+          "popular": false
         }
       ],
       "order": 8
+    },
+    {
+      "id": "tavuk-mvihgp0a",
+      "name": "Tavuk",
+      "icon": "",
+      "banner": "https://resmim.net/cdn/2026/10/21/HTyX1b.jpg",
+      "order": 9,
+      "items": [
+        {
+          "id": "kremali-kori-soslu-tavuk-mvihi3jt",
+          "name": "Kremalı Köri Soslu Tavuk",
+          "description": "Servis Süresi 15 Dakikadır.",
+          "price": 390,
+          "image": "https://resmim.net/cdn/2026/10/21/HTy37F.jpg",
+          "popular": false,
+          "available": true,
+          "order": 0
+        },
+        {
+          "id": "kremali-dag-kekikli-tavuk-mvihjb9k",
+          "name": "Kremalı Dağ kekikli Tavuk",
+          "description": "Servis Süresi 15 Dakikadır",
+          "price": 390,
+          "image": "https://resmim.net/cdn/2026/10/21/HTyBCC.jpg",
+          "popular": false,
+          "available": true,
+          "order": 1
+        }
+      ]
     },
     {
       "id": "kahvalti-yumurta",
@@ -713,7 +753,7 @@
           "order": 6
         }
       ],
-      "order": 9
+      "order": 10
     },
     {
       "id": "tost-gozleme",
@@ -762,11 +802,11 @@
           "order": 3
         }
       ],
-      "order": 10
+      "order": 11
     },
     {
       "id": "burger-ana-yemekler",
-      "name": "Burger & Ana Yemekler",
+      "name": "Burger",
       "icon": "🍔",
       "banner": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=300&fit=crop",
       "items": [
@@ -774,7 +814,7 @@
           "id": "noa-burger",
           "name": "NOA Burger",
           "price": 340,
-          "description": "Patates kızartması ile servis edilir",
+          "description": "tereyağlı brioche ekmeği, dana smash köfte, çıtır soğan, turşu, marul, domates ve smash sos",
           "image": "",
           "available": true,
           "popular": true,
@@ -784,7 +824,7 @@
           "id": "cheese-burger",
           "name": "Cheese Burger",
           "price": 350,
-          "description": "Patates kızartması ile servis edilir",
+          "description": "tereyağlı brioche ekmeği, dana smash köfte, cheddar peyniri, çıtır soğan, turşu, marul, domates ve smash sos",
           "image": "",
           "available": true,
           "popular": true,
@@ -794,7 +834,7 @@
           "id": "crispy-burger",
           "name": "Crispy Burger",
           "price": 320,
-          "description": "Patates kızartması ile servis edilir",
+          "description": "tereyağlı brioche ekmeği,  çıtır tavuk eti, turşu, marul, çıtır soğan ve sos",
           "image": "",
           "available": true,
           "popular": false,
@@ -803,15 +843,15 @@
         {
           "id": "double-noa-burger-muhhbeoo",
           "name": "Double Noa Burger",
-          "description": "Patates kızartması ile servis edilir. Çift Köftedir.",
+          "description": "tereyağlı brioche ekmeği, dana smash köfte, çıtır soğan, turşu, marul, domates ve smash sos",
           "price": 440,
           "image": "",
           "popular": false,
           "available": true,
-          "order": 4
+          "order": 3
         }
       ],
-      "order": 11
+      "order": 12
     },
     {
       "id": "aperatif-ara-sicaklar",
@@ -820,36 +860,37 @@
       "banner": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=800&h=300&fit=crop",
       "items": [
         {
-          "id": "noa-combo-mix",
-          "name": "NOA Combo Mix",
-          "price": 300,
-          "description": "Patates Kızartması, Kalem Börek, Sosis, Soğan Halkası, Kroket",
-          "image": "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=400&h=400&fit=crop",
-          "available": true,
-          "popular": true,
-          "order": 0
-        },
-        {
           "id": "crispy-tavuk-patates",
           "name": "Crispy Tavuk & Patates",
           "price": 240,
           "description": "",
-          "image": "https://images.unsplash.com/photo-1562967914-608f82629710?w=400&h=400&fit=crop",
+          "image": "",
           "available": true,
-          "order": 1
+          "order": 0,
+          "popular": false
         },
         {
           "id": "baharatli-patates",
           "name": "Baharatlı Patates Kızartması",
           "price": 170,
           "description": "",
-          "image": "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400&h=400&fit=crop",
+          "image": "",
           "available": true,
-          "order": 2,
+          "order": 1,
           "popular": false
+        },
+        {
+          "id": "noa-combo-mix-mvfrz25r",
+          "name": "NOA Combo Mix",
+          "description": "Patates Kızartması, Kalem Börek, Sosis, Soğan Halkası, Kroket",
+          "price": 300,
+          "image": "",
+          "popular": true,
+          "available": true,
+          "order": 2
         }
       ],
-      "order": 12
+      "order": 13
     },
     {
       "id": "salatalar",
@@ -888,7 +929,7 @@
           "popular": false
         }
       ],
-      "order": 13
+      "order": 14
     },
     {
       "id": "tatli-bir-son",
@@ -931,7 +972,7 @@
           "name": "NOA Beyaz Bella VİSTA",
           "description": "Günlük Üretilmektedir.",
           "price": 250,
-          "image": "https://i.hizliresim.com/jk1ybuj.jpeg",
+          "image": "https://resmim.net/cdn/2026/10/21/HTrgy7.jpg",
           "popular": false,
           "available": true,
           "order": 3
@@ -951,7 +992,7 @@
           "name": "Fıstıklı Çilekli Sarma",
           "description": "Günlük Üretilmektedir.",
           "price": 250,
-          "image": "https://resmim.net/cdn/2026/07/18/EZVdKQ.jpg",
+          "image": "https://resmim.net/cdn/2026/10/21/HTrHkM.jpg",
           "popular": false,
           "available": true,
           "order": 5
@@ -964,7 +1005,7 @@
           "image": "https://resmim.net/cdn/2026/10/19/HNiskW.jpg",
           "popular": false,
           "available": true,
-          "order": 5
+          "order": 6
         },
         {
           "id": "cheesecake-limonlu-mr3avud7",
@@ -974,7 +1015,7 @@
           "image": "https://resmim.net/cdn/2026/10/19/HNiZZ7.jpg",
           "popular": false,
           "available": true,
-          "order": 6
+          "order": 7
         },
         {
           "id": "lotus-cheesecake-mvfoxqn6",
@@ -984,17 +1025,17 @@
           "image": "https://resmim.net/cdn/2026/10/19/HNidfZ.jpg",
           "popular": false,
           "available": true,
-          "order": 7
+          "order": 8
         },
         {
           "id": "orman-meyveli-cheesake-mvfp6twh",
-          "name": "Orman Meyveli Cheesake",
+          "name": "Orman Meyveli Cheesecake",
           "description": "Günlük Üretilmektedir.",
           "price": 240,
           "image": "https://resmim.net/cdn/2026/10/19/HNi1QL.jpg",
           "popular": false,
           "available": true,
-          "order": 8
+          "order": 9
         },
         {
           "id": "newyork-cilekli-mrphhlkm",
@@ -1004,7 +1045,7 @@
           "image": "https://resmim.net/cdn/2026/10/19/HNimqR.jpg",
           "popular": false,
           "available": true,
-          "order": 9
+          "order": 10
         },
         {
           "id": "orman-meyveli-kruvasan-mvfootb3",
@@ -1014,7 +1055,7 @@
           "image": "https://resmim.net/cdn/2026/10/19/HNiMAq.jpg",
           "popular": false,
           "available": true,
-          "order": 10
+          "order": 11
         },
         {
           "id": "sepet-kruvasan-mvfo1qjq",
@@ -1024,7 +1065,7 @@
           "image": "https://resmim.net/cdn/2026/10/19/HNs7AZ.jpg",
           "popular": false,
           "available": true,
-          "order": 11
+          "order": 12
         },
         {
           "id": "cilekli-sepet-kruvasan-mvfp3p4q",
@@ -1034,17 +1075,17 @@
           "image": "https://resmim.net/cdn/2026/10/19/HNieyC.jpg",
           "popular": false,
           "available": true,
-          "order": 12
+          "order": 13
         },
         {
           "id": "spoonful",
           "name": "Spoonful",
           "price": 210,
-          "description": "",
+          "description": "Günlük Üretilmektedir.",
           "image": "",
           "available": true,
           "popular": false,
-          "order": 13
+          "order": 14
         },
         {
           "id": "ev-yapimi-magnolia",
@@ -1054,7 +1095,7 @@
           "image": "",
           "available": true,
           "popular": false,
-          "order": 14
+          "order": 15
         },
         {
           "id": "beyaz-cikolatali-barbaroski-mvfow182",
@@ -1064,7 +1105,7 @@
           "image": "https://resmim.net/cdn/2026/10/19/HNiwXD.jpg",
           "popular": false,
           "available": true,
-          "order": 15
+          "order": 16
         },
         {
           "id": "muzlu-rulo-pasta-mvfp1lt2",
@@ -1074,20 +1115,20 @@
           "image": "https://resmim.net/cdn/2026/10/19/HNiBik.jpg",
           "popular": false,
           "available": true,
-          "order": 16
+          "order": 17
         },
         {
           "id": "pavlova-mvfp50l4",
-          "name": "Pavlova",
+          "name": "Volkano",
           "description": "Günlük Üretilmektedir.",
           "price": 270,
           "image": "https://resmim.net/cdn/2026/10/19/HNiyf1.jpg",
           "popular": false,
           "available": true,
-          "order": 17
+          "order": 18
         }
       ],
-      "order": 14
+      "order": 15
     }
   ]
 }
