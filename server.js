@@ -228,12 +228,14 @@ async function readMenu() {
     }
 
     if (!data) {
-        const backupPath = path.join(__dirname, 'backups', 'menu-latest.json');
-        if (fs.existsSync(backupPath)) {
-            console.warn('backups/menu-latest.json kullaniliyor');
-            data = sortMenu(JSON.parse(fs.readFileSync(backupPath, 'utf8')));
-        } else {
+        try {
+            console.warn('Supabase yok, data/menu.json kullaniliyor');
             data = sortMenu(readMenuFromFile());
+        } catch (fileErr) {
+            const backupPath = path.join(__dirname, 'backups', 'menu-latest.json');
+            if (!fs.existsSync(backupPath)) throw fileErr;
+            console.warn('data/menu.json okunamadi, backups/menu-latest.json kullaniliyor');
+            data = sortMenu(JSON.parse(fs.readFileSync(backupPath, 'utf8')));
         }
     }
 
